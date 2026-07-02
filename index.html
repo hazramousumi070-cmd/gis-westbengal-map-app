@@ -1,0 +1,21 @@
+fetch("westbengal.geojson")
+  .then(res => res.json())
+  .then(data => {
+
+    L.geoJSON(data, {
+      style: function () {
+        return {
+          color: "black",
+          weight: 1,
+          fillColor: "orange",
+          fillOpacity: 0.5
+        };
+      },
+
+      onEachFeature: function (feature, layer) {
+        layer.bindPopup("District: " + feature.properties.name);
+      }
+
+    }).addTo(map);
+
+  });

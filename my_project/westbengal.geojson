@@ -1,0 +1,23 @@
+fetch("west_bengal.geojson")
+.then(response => response.json())
+.then(data => {
+
+    var layer = L.geoJSON(data, {
+
+        // 👇 এখানে Style লিখবে
+        style: {
+            color: "black",
+            weight: 2,
+            fillColor: "orange",
+            fillOpacity: 0.5
+
+        onEachFeature: function(feature, layer){
+            layer.bindPopup("West Bengal");
+        }
+
+    }).addTo(map);
+
+
+    map.fitBounds(layer.getBounds());
+
+});
